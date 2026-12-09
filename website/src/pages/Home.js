@@ -23,7 +23,7 @@ function Home() {
       {/* HERO SECTION */}
       <section
         className="hero"
-        style={{ "--hero-image": `url(${main})` }}
+       style={{ backgroundImage: `url(${main})` }}
       >
         <div className="overlay">
           <div className="hero-content">
