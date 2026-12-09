@@ -4,21 +4,21 @@ import Home from "./pages/Home";
 import Menu from "./pages/Menu";
 import Gallery from "./pages/Gallery";
 import Locations from "./pages/Locations";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
 import Reservations from "./pages/Reservations";
-import AdminLayout from "./pages/AdminLayout";  // 👈 YOUR LAYOUT
+import AdminLayout from "./pages/AdminLayout";
 import AdminDashboard from "./pages/AdminDashboard";
-import AdminUsers from "./pages/Adminusers";
 import AdminReservations from "./pages/AdminReservations";
 import MainLayout from "./components/MainLayout";
+
 
 function App() {
   const [loading, setLoading] = useState(true);
 
+
   useEffect(() => {
     setLoading(false);
   }, []);
+
 
   if (loading) {
     return (
@@ -28,10 +28,11 @@ function App() {
     );
   }
 
+
   return (
     <Router>
       <Routes>
-        {/* PUBLIC PAGES WITH FOOTER */}
+        {/* PUBLIC RESTAURANT PAGES */}
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/menu" element={<Menu />} />
@@ -40,24 +41,17 @@ function App() {
           <Route path="/reservations" element={<Reservations />} />
         </Route>
 
-        {/* AUTH PAGES (No footer) */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
 
-        {/* ADMIN PANEL (Nested - NO footer) */}
+        {/* ADMIN PANEL */}
         <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminDashboard />} /> {/* /admin → dashboard */}
+          <Route index element={<AdminDashboard />} />
           <Route path="dashboard" element={<AdminDashboard />} />
-          <Route path="users" element={<AdminUsers />} />
           <Route path="reservations" element={<AdminReservations />} />
         </Route>
       </Routes>
     </Router>
   );
-
-
-
-
 }
+
 
 export default App;

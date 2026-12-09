@@ -1,49 +1,82 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../styles/Admin-panel.css";
 
+
 const API_URL = "https://hanzi-1.onrender.com";
 
+
 export default function AdminReservations() {
-  const navigate = useNavigate();
   const [reservations, setReservations] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
 
   useEffect(() => {
     const fetchReservations = async () => {
       try {
-        const token = localStorage.getItem("token");
-        const res = await axios.get(`${API_URL}/api/admin/reservations`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        setReservations(res.data.reservations);
+        const response = await axios.get(
+          `${API_URL}/api/admin/reservations`
+        );
+
+
+        setReservations(response.data.reservations);
         setLoading(false);
       } catch (err) {
-        navigate("/login");
+        setError(
+          err.response?.data?.message ||
+          "Failed to load reservations."
+        );
+        setLoading(false);
       }
     };
+
+
     fetchReservations();
-  }, [navigate]);
+  }, []);
+
 
   const deleteReservation = async (id) => {
-    if (!window.confirm("Cancel this reservation?")) return;
+    if (!window.confirm("Cancel this reservation?")) {
+      return;
+    }
+
+
     try {
-      const token = localStorage.getItem("token");
-      await axios.delete(`${API_URL}/api/admin/reservations/${id}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      setReservations(reservations.filter(r => r.id !== id));
+      await axios.delete(
+        `${API_URL}/api/admin/reservations/${id}`
+      );
+
+
+      setReservations(
+        reservations.filter((reservation) => reservation.id !== id)
+      );
     } catch (err) {
-      console.error("Delete failed:", err);
+      setError(
+        err.response?.data?.message ||
+        "Failed to cancel reservation."
+      );
     }
   };
 
-  if (loading) return <div className="admin-section"><h2 className="admin-section-title">Loading...</h2></div>;
+
+  if (loading) {
+    return (
+      <div className="admin-section">
+        <h2 className="admin-section-title">Loading...</h2>
+      </div>
+    );
+  }
+
 
   return (
     <section className="admin-section">
       <h2 className="admin-section-title">Reservations Management</h2>
+
+
+      {error && <p className="admin-error">{error}</p>}
+
+
       <div className="admin-table-wrapper">
         <table className="admin-table">
           <thead>
@@ -57,18 +90,20 @@ export default function AdminReservations() {
               <th>Actions</th>
             </tr>
           </thead>
+
+
           <tbody>
-            {reservations.map((r) => (
-              <tr key={r.id}>
-                <td>{r.id}</td>
-                <td>{r.name}</td>
-                <td>{r.phone}</td>
-                <td>{r.reservation_date}</td>
-                <td>{r.reservation_time}</td>
-                <td>{r.guests}</td>
+            {reservations.map((reservation) => (
+              <tr key={reservation.id}>
+                <td>{reservation.id}</td>
+                <td>{reservation.name}</td>
+                <td>{reservation.phone}</td>
+                <td>{reservation.reservation_date}</td>
+                <td>{reservation.reservation_time}</td>
+                <td>{reservation.guests}</td>
                 <td>
-                  <button 
-                    onClick={() => deleteReservation(r.id)} 
+                  <button
+                    onClick={() => deleteReservation(reservation.id)}
                     className="admin-small-btn danger"
                   >
                     Cancel

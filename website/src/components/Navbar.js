@@ -1,43 +1,139 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "../styles/Navbar.css";
 import logo from "../assets/logo.png";
-import { Link } from "react-router-dom";
+
 
 function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
+
   return (
-    <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
-      <div className="navbar-container">
+    <header
+      className={`navbar ${isScrolled ? "scrolled" : ""} ${
+        isMobileMenuOpen ? "mobile-menu-open" : ""
+      }`}
+    >
+      <nav className="navbar-container" aria-label="Main navigation">
         <div className="navbar-logo">
-          <img src={logo} alt="Hànzì Shífǔ logo" />
+          <Link to="/" aria-label="Hànzì Shífǔ home">
+            <img src={logo} alt="Hànzì Shífǔ logo" />
+          </Link>
         </div>
 
-        <button
-          className="navbar-toggle"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle navigation"
-        >
-          ☰
-        </button>
 
-        <ul className={`navbar-links ${mobileOpen ? "open" : ""}`}>
-          <li><Link to="/" onClick={() => setMobileOpen(false)}>Home</Link></li>
-          <li><Link to="/menu" onClick={() => setMobileOpen(false)}>Menu</Link></li>
-          <li><Link to="/gallery" onClick={() => setMobileOpen(false)}>Gallery</Link></li>
-          <li><Link to="/locations" onClick={() => setMobileOpen(false)}>Locations</Link></li>
-          <li><Link to="/reservations" onClick={() => setMobileOpen(false)}>Reservations</Link></li>
+        <ul className="navbar-links">
+          <li>
+            <Link to="/">Home</Link>
+          </li>
+
+
+          <li>
+            <Link to="/menu">Menu</Link>
+          </li>
+
+
+          <li>
+            <Link to="/gallery">Gallery</Link>
+          </li>
+
+
+          <li>
+            <Link to="/locations">Locations</Link>
+          </li>
+
+
+          <li>
+            <Link to="/reservations" className="navbar-reservations">
+              Reservations
+            </Link>
+          </li>
+        </ul>
+
+
+        <button
+          type="button"
+          className="navbar-mobile-toggle"
+          onClick={() => setIsMobileMenuOpen((open) => !open)}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
+          aria-label={
+            isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+        >
+          {isMobileMenuOpen ? "✕" : "☰"}
+        </button>
+      </nav>
+
+
+      <div
+        id="mobile-navigation"
+        className={`mobile-menu ${isMobileMenuOpen ? "open" : ""}`}
+      >
+        <ul className="mobile-menu-links">
+          <li>
+            <Link to="/" onClick={closeMobileMenu}>
+              Home
+            </Link>
+          </li>
+
+
+          <li>
+            <Link to="/menu" onClick={closeMobileMenu}>
+              Menu
+            </Link>
+          </li>
+
+
+          <li>
+            <Link to="/gallery" onClick={closeMobileMenu}>
+              Gallery
+            </Link>
+          </li>
+
+
+          <li>
+            <Link to="/locations" onClick={closeMobileMenu}>
+              Locations
+            </Link>
+          </li>
+
+
+          <li>
+            <Link
+              to="/reservations"
+              className="mobile-menu-reservations"
+              onClick={closeMobileMenu}
+            >
+              Reservations
+            </Link>
+          </li>
         </ul>
       </div>
-    </nav>
+    </header>
   );
 }
+
 
 export default Navbar;

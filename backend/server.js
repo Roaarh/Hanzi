@@ -3,13 +3,14 @@ const cors = require('cors');
 require('dotenv').config();
 const mongoose = require('mongoose');
 
-const authRoutes = require('./routes/auth');
+
 const reservationsRoutes = require('./routes/reservations');
 const adminRoutes = require('./routes/admin');
 
+
 const app = express();
 
-// CORS: allow local dev + Vercel
+
 app.use(
   cors({
     origin: [
@@ -20,22 +21,50 @@ app.use(
   })
 );
 
+
 app.use(express.json());
 
-// MongoDB connection
+
 const MONGO_URI = process.env.MONGO_URI;
+
+
+if (!MONGO_URI) {
+  console.error('MONGO_URI is missing from your .env file.');
+}
+
 
 mongoose
   .connect(MONGO_URI)
-  .then(() => console.log('MongoDB connected'))
-  .catch((err) => console.error('MongoDB connection error:', err));
+  .then(() => {
+    console.log('MongoDB connected');
+  })
+  .catch((error) => {
+    console.error('MongoDB connection failed');
+    console.error(error.message);
 
-// Simple health check
+
+    if (error.message.includes('bad auth')) {
+      console.error('Check your MongoDB username and password.');
+    }
+
+
+    if (
+      error.message.includes('querySrv') ||
+      error.message.includes('ENOTFOUND') ||
+      error.message.includes('ETIMEDOUT')
+    ) {
+      console.error(
+        'Check your MongoDB Atlas Network Access settings and connection string.'
+      );
+    }
+  });
+
+
 app.get('/', (req, res) => {
   res.send('Hanzi backend is running');
 });
 
-// MongoDB test route
+
 app.get('/api/test-db', (req, res) => {
   if (mongoose.connection.readyState === 1) {
     return res.json({
@@ -43,19 +72,22 @@ app.get('/api/test-db', (req, res) => {
       state: mongoose.connection.readyState,
     });
   }
+
+
   return res.status(500).json({
     message: 'MongoDB not connected',
     state: mongoose.connection.readyState,
   });
 });
 
-// API routes
-app.use('/api/auth', authRoutes);
+
 app.use('/api/reservations', reservationsRoutes);
 app.use('/api/admin', adminRoutes);
 
-// Port (Render will inject process.env.PORT)
+
 const PORT = process.env.PORT || 5001;
+
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

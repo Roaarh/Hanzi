@@ -2,7 +2,8 @@
 import React from "react";
 
 import "../styles/Gallery.css";
-import GalleryNavbar from "../components/GalleryNavbar";
+import Navbar from "../components/Navbar";
+import ScrollDown from "../components/ScrollDown";
 
 import maingallery from "../assets/maingallery.jpeg";
 import gallery2 from "../assets/gallery2.jpeg";
@@ -16,7 +17,9 @@ import gallery9 from "../assets/gallery9.png";
 import gallery10 from "../assets/gallery10.png";
 import gallery11 from "../assets/gallery11.png";
 import gallery12 from "../assets/gallery12.png";
-import gallery13 from "../assets/gallery13.png"; 
+import gallery13 from "../assets/gallery13.png";
+
+
 function Gallery() {
   const images = [
     gallery2,
@@ -33,32 +36,42 @@ function Gallery() {
     gallery13,
   ];
 
-  
-  const completeImages = [
-    ...images,
-    ...Array(12 - images.length).fill(gallery13),
-  ];
 
   return (
     <div className="gallery-page">
-      <GalleryNavbar />
+      <Navbar />
+
+
       <section
         className="gallery-hero"
         style={{ backgroundImage: `url(${maingallery})` }}
       >
         <div className="gallery-overlay">
           <h1 className="gallery-title">Gallery</h1>
+
+          <ScrollDown
+            target="#gallery-grid"
+            symbol="₰"
+            color="#c6b251"
+          />
         </div>
       </section>
-      <div className="fixed-gallery">
-        {completeImages.map((img, index) => (
+
+
+      <div id="gallery-grid" className="fixed-gallery">
+        {images.map((img, index) => (
           <div key={index} className="gallery-cell">
-            <img src={img} alt={`gallery-${index}`} />
+            <img
+              src={img}
+              alt={`Hànzì Shífǔ gallery image ${index + 1}`}
+              loading="lazy"
+            />
           </div>
         ))}
       </div>
     </div>
   );
 }
+
 
 export default Gallery;

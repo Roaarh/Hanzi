@@ -1,5 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&display=swap');
 
+
+/* =========================================================
+   GALLERY PAGE
+========================================================= */
+
 .gallery-page {
   background-color: #000;
   color: #fff;
@@ -7,14 +12,30 @@
   overflow-x: hidden;
 }
 
+
+/* =========================================================
+   HERO
+========================================================= */
+
 .gallery-hero {
-  height: 112vh;
+ position: relative;
+  width: 100%;
+
+
+  height: calc(100vh - 78px);
+  height: calc(100svh - 78px);
+
+
+  min-height: 0;
+  margin-top: 78px;
+
   background-size: cover;
-  background-position: center;
+  background-position: center center;
   background-repeat: no-repeat;
-  position: relative;
-  margin-top: -100px; 
+  background-color: #060505;
+  overflow: hidden;
 }
+
 
 .gallery-overlay {
   position: absolute;
@@ -22,73 +43,116 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.55);
+
+  background: rgba(0, 0, 0, 0.336);
+
   backdrop-filter: blur(1px);
+
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+
 .gallery-title {
   color: #c6b251;
   font-size: 3.2rem;
+  font-weight: 400;
+
   text-transform: uppercase;
   letter-spacing: 4px;
+
   mix-blend-mode: screen;
   position: relative;
 }
 
 
+/* =========================================================
+   GALLERY GRID
+========================================================= */
+
 .fixed-gallery {
   display: grid;
-  grid-template-columns: repeat(3, 504px);
-  grid-template-rows: repeat(4, 501px);
+
+  grid-template-columns: repeat(3, minmax(0, 504px));
+
   justify-content: center;
+
   gap: 15px;
-  padding: 3rem 0;
+
+  padding: 3rem 24px;
+
   background-color: #000;
 }
 
+
 .gallery-cell {
   position: relative;
-  width: 504px;
-  height: 501px;
+
+  width: 100%;
+  aspect-ratio: 504 / 501;
+
   overflow: hidden;
+
   border-radius: 10px;
+
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
 }
+
 
 .gallery-cell img {
   width: 100%;
   height: 100%;
+
   object-fit: cover;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
 }
+
 
 .gallery-cell:hover img {
   transform: scale(1.05);
+
   box-shadow: 0 0 25px rgba(198, 178, 81, 0.4);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1600px) {
+  .fixed-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 
 @media (max-width: 1024px) {
   .fixed-gallery {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+
   .gallery-cell {
-    width: 100%;
-    height: 300px;
+    aspect-ratio: 4 / 3;
   }
 }
+
 
 @media (max-width: 768px) {
   .fixed-gallery {
     grid-template-columns: 1fr;
   }
+
+
   .gallery-cell {
-    height: 250px;
+    aspect-ratio: 4 / 3;
   }
+
+
   .gallery-title {
     font-size: 2.2rem;
     letter-spacing: 2px;

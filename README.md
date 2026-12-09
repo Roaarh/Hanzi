@@ -12,8 +12,7 @@ The app is fully responsive and works on both desktop and mobile. It includes fi
 - **Menu:** Displays the restaurant’s menu items  
 - **Location:** Shows the restaurant location and contact information  
 - **Gallery:** Image gallery showcasing the restaurant and dishes  
-- **Reservation:** Allows users to book a table. Users must **login or signup** before making a reservation  
-- **Login / Signup:** Accessed through the Reservation page; required for users to reserve a table
+- **Reservation:** Allows users to book a table.
 
 ---
 
