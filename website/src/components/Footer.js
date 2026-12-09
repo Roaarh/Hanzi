@@ -2,7 +2,6 @@ import React from "react";
 import "../styles/Footer.css";
 import logo from "../assets/logo.png";
 
-
 function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -17,18 +16,15 @@ function Footer() {
             className="footer-logo"
           />
 
-
           <p className="footer-tagline">
             A modern celebration of authentic Chinese artistry.
           </p>
         </div>
 
-
         {/* Three footer columns */}
         <div className="footer-columns">
           <div className="footer-column">
             <h3 className="footer-heading">Explore</h3>
-
 
             <ul className="footer-links">
               <li>
@@ -45,10 +41,8 @@ function Footer() {
             </ul>
           </div>
 
-
           <div className="footer-column">
             <h3 className="footer-heading">Visit</h3>
-
 
             <ul className="footer-links">
               <li>
@@ -61,10 +55,8 @@ function Footer() {
             </ul>
           </div>
 
-
           <div className="footer-column">
             <h3 className="footer-heading">Contact Us</h3>
-
 
             <p>Beirut, Lebanon</p>
 
@@ -77,25 +69,36 @@ function Footer() {
         </div>
       </div>
 
-
       {/* Bottom */}
       <div className="footer-bottom">
         <div className="social-icons">
-          <a href="#" aria-label="Instagram">
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
             <i className="fab fa-instagram"></i>
           </a>
 
-
-          <a href="#" aria-label="Facebook">
+          <a
+            href="https://www.facebook.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+          >
             <i className="fab fa-facebook-f"></i>
           </a>
 
-
-          <a href="#" aria-label="TikTok">
+          <a
+            href="https://www.tiktok.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok"
+          >
             <i className="fab fa-tiktok"></i>
           </a>
         </div>
-
 
         <p className="footer-copyright">
           © {currentYear} Hànzì Shífǔ. All rights reserved.
@@ -104,6 +107,5 @@ function Footer() {
     </footer>
   );
 }
-
 
 export default Footer;

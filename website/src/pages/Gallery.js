@@ -19,7 +19,6 @@ import gallery11 from "../assets/gallery11.png";
 import gallery12 from "../assets/gallery12.png";
 import gallery13 from "../assets/gallery13.png";
 
-
 function Gallery() {
   const images = [
     gallery2,
@@ -36,11 +35,9 @@ function Gallery() {
     gallery13,
   ];
 
-
   return (
     <div className="gallery-page">
       <Navbar />
-
 
       <section
         className="gallery-hero"
@@ -57,13 +54,12 @@ function Gallery() {
         </div>
       </section>
 
-
       <div id="gallery-grid" className="fixed-gallery">
         {images.map((img, index) => (
           <div key={index} className="gallery-cell">
             <img
               src={img}
-              alt={`Hànzì Shífǔ gallery image ${index + 1}`}
+              alt={`Hànzì Shífǔ gallery ${index + 1}`}
               loading="lazy"
             />
           </div>
@@ -72,6 +68,5 @@ function Gallery() {
     </div>
   );
 }
-
 
 export default Gallery;
