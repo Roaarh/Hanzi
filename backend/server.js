@@ -10,17 +10,17 @@ const adminRoutes = require('./routes/admin');
 
 const app = express();
 
-
 app.use(
   cors({
     origin: [
       'http://localhost:3000',
       'https://hanzi-eta.vercel.app',
+      'https://hanzi-git-main-roaa-rhayels-projects.vercel.app',
+      'https://hanzi-b4v46ktay-roaa-rhayels-projects.vercel.app'
     ],
     credentials: true,
   })
 );
-
 
 app.use(express.json());
 
